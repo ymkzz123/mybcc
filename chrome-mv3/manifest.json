@@ -1,1 +1,36 @@
-{"manifest_version":3,"name":"BOJ Discord Notifier","description":"Scan the active BOJ status page on demand and notify Discord when the newest submission is accepted.","version":"0.1.0","icons":{"16":"icon/16.png","32":"icon/32.png","48":"icon/48.png","128":"icon/128.png"},"permissions":["storage","activeTab","scripting","identity"],"host_permissions":["https://discord.com/api/webhooks/*","https://discordapp.com/api/webhooks/*","https://solved.ac/api/v4/*","https://doj.kr/*","https://www.doj.kr/*"],"action":{"default_title":"BOJ Discord Notifier","default_popup":"popup.html"},"options_ui":{"open_in_tab":true,"page":"options.html"}}
+{
+  "manifest_version": 3,
+  "name": "BOJ Discord Notifier",
+  "version": "1.0.0",
+  "minimum_chrome_version": "109",
+  "description": "백준·DOJ 채점 현황에서 내 최신 제출이 정답이면 클릭 한 번으로 선택한 Discord 웹훅에 풀이 기록을 보냅니다.",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "128": "icon/128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://discord.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BOJ Discord Notifier"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://discord.com; base-uri 'none'; form-action 'none'"
+  }
+}
