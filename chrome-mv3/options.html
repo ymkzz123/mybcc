@@ -1,16 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="manifest.open_in_tab" content="true">
-    <title>BOJ Discord Notifier — Settings</title>
-    <script type="module" crossorigin src="/chunks/options-DHySS-1K.js"></script>
-    <link rel="modulepreload" crossorigin href="/chunks/global-Cv0QeQCh.js">
-    <link rel="stylesheet" crossorigin href="/assets/global-BL9u90UO.css">
-    <link rel="stylesheet" crossorigin href="/assets/options-DfEnSegL.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>설정 · BOJ Discord Notifier</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header><strong><span class="mark">B</span> BOJ Discord Notifier</strong> <span>확장 프로그램 설정</span></header>
+  <main>
+    <h1>Discord로 정답 기록 보내기</h1>
+    <p>웹훅을 등록한 뒤 채점 현황에서 확장 아이콘을 눌러 전송하세요.</p>
+    <div role="status" id="status" hidden></div>
+    <div class="grid">
+      <section>
+        <h2 id="heading">웹훅 추가</h2>
+        <form id="destination" autocomplete="off">
+          <label>채널 별명<input id="name" required maxlength="40" placeholder="예) 알고리즘 스터디"></label>
+          <label>Discord 웹훅 URL<input id="url" type="password" required maxlength="400" autocomplete="new-password" placeholder="Discord에서 복사한 URL 붙여넣기"></label>
+          <label>보내는 이름 (선택)<input id="alias" maxlength="80" placeholder="기본값은 제출자 아이디"></label>
+          <div class="row">
+            <label>최소 난이도<select id="min"></select></label>
+            <label>최대 난이도<select id="max"></select></label>
+          </div>
+          <label><input type="checkbox" id="unrated" checked>Unrated 포함</label>
+          <p>난이도 미확인 시 전체 범위와 Unrated를 모두 허용한 채널에만 전송합니다.</p>
+          <label><input type="checkbox" id="active" checked>이 채널 활성화</label>
+          <aside>스캔하면 제출자 ID, 문제, 난이도, 언어, 성능, 코드 길이와 제출 링크를 Discord로 보냅니다. 소스 코드 본문은 읽지 않습니다.</aside>
+          <div class="row"><button class="primary">웹훅 저장</button><button id="cancel" type="button" hidden>취소</button></div>
+        </form>
+      </section>
+      <div>
+        <section>
+          <h2>등록한 채널</h2>
+          <div id="hooks"></div>
+        </section>
+        <section>
+          <h2>내 제출 설정</h2>
+          <p>로그인 아이디를 읽을 수 없을 때 사용합니다. 로그인한 계정과 다르면 전송하지 않습니다.</p>
+          <form id="profile">
+            <div class="row">
+              <label>백준 아이디<input id="BOJ" maxlength="40" placeholder="자동 확인"></label>
+              <label>DOJ 아이디<input id="DOJ" maxlength="80" placeholder="자동 확인"></label>
+            </div>
+            <label><input type="checkbox" id="firstOnly">채널마다 한 문제당 첫 정답만 전송</label>
+            <button>내 제출 설정 저장</button>
+          </form>
+        </section>
+        <section>
+          <h2>저장된 기록</h2>
+          <p>이 Chrome 프로필에만 웹훅과 설정, 최근 전송 100건 및 마지막 스캔 결과를 저장합니다.</p>
+          <button id="clear">전송 기록 지우기</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
 </html>

@@ -1,15 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOJ Discord Notifier</title>
-    <script type="module" crossorigin src="/chunks/popup-Cg1v1NK1.js"></script>
-    <link rel="modulepreload" crossorigin href="/chunks/global-Cv0QeQCh.js">
-    <link rel="stylesheet" crossorigin href="/assets/global-BL9u90UO.css">
-    <link rel="stylesheet" crossorigin href="/assets/popup-CGQqeaL0.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>BOJ Discord Notifier</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header><strong><span class="mark">B</span> BOJ Discord Notifier</strong><button id="settings">설정</button></header>
+  <main>
+    <h1>정답 기록 보내기</h1>
+    <p>현재 채점표에서 내 최신 제출 한 건만 확인합니다. 정답이면 아래 채널로 바로 보냅니다.</p>
+    <label>이번 제출의 난이도
+      <select id="tier"><option value="">채점표에서 자동 확인</option></select>
+    </label>
+    <div class="row">
+      <button class="primary" id="BOJ">Scan BOJ</button>
+      <button id="DOJ">Scan DOJ</button>
+    </div>
+    <div id="status" role="status" hidden></div>
+    <section>
+      <h2>전송 채널 <span id="count"></span></h2>
+      <div id="hooks"></div>
+    </section>
+    <a id="open" href="https://www.acmicpc.net/status" target="_blank" rel="noreferrer">백준 채점 현황 열기 ↗</a>
+  </main>
+</body>
 </html>
